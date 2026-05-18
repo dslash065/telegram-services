@@ -432,7 +432,7 @@ function validateCoupon(string $code, float $orderAmount): array {
     }
 
     $discount = 0;
-    if ($coupon['type'] === 'percentage') {
+    if ($coupon['discount_type'] === 'percentage') {
         $discount = $orderAmount * ($coupon['discount_value'] / 100);
         if ($coupon['max_discount'] && $discount > (float)$coupon['max_discount']) {
             $discount = (float)$coupon['max_discount'];
@@ -459,21 +459,21 @@ function useCoupon(string $code): void {
 function getActivePromotions(): array {
     $db = getDB();
     return $db->query(
-        "SELECT * FROM promotions WHERE is_active = 1 AND starts_at <= NOW() AND expires_at > NOW() ORDER BY created_at DESC"
+        "SELECT * FROM promotions WHERE is_active = 1 AND start_date <= NOW() AND end_date > NOW() ORDER BY created_at DESC"
     )->fetchAll();
 }
 
 function getHomepagePromotions(): array {
     $db = getDB();
     return $db->query(
-        "SELECT * FROM promotions WHERE is_active = 1 AND show_on_homepage = 1 AND starts_at <= NOW() AND expires_at > NOW() ORDER BY created_at DESC LIMIT 5"
+        "SELECT * FROM promotions WHERE is_active = 1 AND show_on_homepage = 1 AND start_date <= NOW() AND end_date > NOW() ORDER BY created_at DESC LIMIT 5"
     )->fetchAll();
 }
 
 function getPopupPromotion(): ?array {
     $db = getDB();
     $stmt = $db->query(
-        "SELECT * FROM promotions WHERE is_active = 1 AND is_popup = 1 AND starts_at <= NOW() AND expires_at > NOW() ORDER BY created_at DESC LIMIT 1"
+        "SELECT * FROM promotions WHERE is_active = 1 AND is_popup = 1 AND start_date <= NOW() AND end_date > NOW() ORDER BY created_at DESC LIMIT 1"
     );
     $row = $stmt->fetch();
     return $row ?: null;
@@ -481,7 +481,7 @@ function getPopupPromotion(): ?array {
 
 function getActiveDiscount(int $serviceId = null): ?array {
     $db = getDB();
-    $sql = "SELECT * FROM promotions WHERE is_active = 1 AND starts_at <= NOW() AND expires_at > NOW()";
+    $sql = "SELECT * FROM promotions WHERE is_active = 1 AND start_date <= NOW() AND end_date > NOW()";
     $params = [];
     if ($serviceId) {
         $sql .= " AND (applies_to_service IS NULL OR applies_to_service = ?)";
@@ -533,7 +533,7 @@ function markNotificationRead(int $notificationId, int $userId): void {
 function getActiveBroadcasts(): array {
     $db = getDB();
     return $db->query(
-        "SELECT * FROM broadcasts WHERE is_active = 1 AND (starts_at IS NULL OR starts_at <= NOW()) AND (expires_at IS NULL OR expires_at > NOW()) ORDER BY created_at DESC LIMIT 5"
+        "SELECT * FROM broadcasts WHERE is_active = 1 ORDER BY created_at DESC LIMIT 5"
     )->fetchAll();
 }
 

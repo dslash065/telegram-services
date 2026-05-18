@@ -12,7 +12,7 @@ $offset = ($page - 1) * $perPage;
 $where = "WHERE 1=1";
 $params = [];
 if ($search) {
-    $where .= " AND (p.reference LIKE ? OR p.paystack_reference LIKE ? OR u.username LIKE ?)";
+    $where .= " AND (p.reference LIKE ? OR p.gateway_response LIKE ? OR u.username LIKE ?)";
     $params = array_merge($params, ["%$search%", "%$search%", "%$search%"]);
 }
 if ($statusFilter) {
@@ -78,7 +78,7 @@ $totalPending = (float)$db->query("SELECT COALESCE(SUM(amount),0) FROM payments 
                     <td class="text-sm"><?= sanitize($p['username'] ?? 'N/A') ?></td>
                     <td class="text-xs font-mono"><?= sanitize($p['order_id'] ?? '-') ?></td>
                     <td class="font-medium"><?= formatCurrency((float)$p['amount']) ?></td>
-                    <td class="text-xs uppercase"><?= sanitize($p['payment_method']) ?></td>
+                    <td class="text-xs uppercase"><?= sanitize($p['gateway']) ?></td>
                     <td><?= statusBadge($p['status']) ?></td>
                     <td class="text-xs text-gray-500"><?= date('M j, Y H:i', strtotime($p['created_at'])) ?></td>
                 </tr>

@@ -191,12 +191,12 @@ $popupPromo = getPopupPromotion();
                 <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-purple-600 flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-fire text-2xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold mb-2"><?= sanitize($popupPromo['title']) ?></h3>
+                <h3 class="text-2xl font-bold mb-2"><?= sanitize($popupPromo['name']) ?></h3>
                 <p class="text-gray-400 mb-4"><?= sanitize($popupPromo['description'] ?? '') ?></p>
                 <div class="text-4xl font-black bg-gradient-to-r from-primary-400 to-purple-400 bg-clip-text text-transparent mb-4">
                     <?= (float)$popupPromo['discount_value'] ?>% OFF
                 </div>
-                <p class="text-sm text-gray-500 mb-6">Expires: <?= date('M j, Y', strtotime($popupPromo['expires_at'])) ?></p>
+                <p class="text-sm text-gray-500 mb-6">Expires: <?= date('M j, Y', strtotime($popupPromo['end_date'])) ?></p>
                 <a href="/services.php" class="inline-block w-full py-3 rounded-xl bg-gradient-to-r from-primary-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300">Shop Now</a>
             </div>
         </div>

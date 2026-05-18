@@ -82,14 +82,14 @@ $homepagePromos = getHomepagePromotions();
                         <div class="inline-flex items-center px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-bold mb-2">
                             <i class="fas fa-fire mr-1"></i> LIMITED OFFER
                         </div>
-                        <h3 class="text-xl md:text-2xl font-bold"><?= sanitize($promo['title']) ?></h3>
+                        <h3 class="text-xl md:text-2xl font-bold"><?= sanitize($promo['name']) ?></h3>
                         <p class="text-gray-400 text-sm mt-1"><?= sanitize($promo['description'] ?? '') ?></p>
                     </div>
                     <div class="flex items-center gap-4">
                         <div class="text-3xl font-black bg-gradient-to-r from-primary-400 to-purple-400 bg-clip-text text-transparent">
                             <?= (float)$promo['discount_value'] ?>% OFF
                         </div>
-                        <div class="flex gap-2" data-countdown="<?= $promo['expires_at'] ?>"></div>
+                        <div class="flex gap-2" data-countdown="<?= $promo['end_date'] ?>"></div>
                     </div>
                     <a href="/services.php" class="btn-neon px-6 py-3 whitespace-nowrap"><span>Shop Now</span></a>
                 </div>

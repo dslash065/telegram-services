@@ -146,31 +146,32 @@ CREATE TABLE `notifications` (
 -- Promotions table
 CREATE TABLE `promotions` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    `title` VARCHAR(255) NOT NULL,
+    `name` VARCHAR(255) NOT NULL,
     `description` TEXT,
-    `type` ENUM('percentage','fixed','blackfriday') NOT NULL DEFAULT 'percentage',
+    `discount_type` ENUM('percentage','fixed','blackfriday') NOT NULL DEFAULT 'percentage',
     `discount_value` DECIMAL(10,2) NOT NULL,
     `min_order_amount` DECIMAL(10,2) DEFAULT NULL,
     `max_discount` DECIMAL(10,2) DEFAULT NULL,
     `banner_image` VARCHAR(500) DEFAULT NULL,
     `banner_text` VARCHAR(255) DEFAULT NULL,
+    `banner_color` VARCHAR(20) DEFAULT '#6366f1',
     `is_active` TINYINT(1) NOT NULL DEFAULT 1,
     `is_popup` TINYINT(1) NOT NULL DEFAULT 0,
     `show_on_homepage` TINYINT(1) NOT NULL DEFAULT 0,
     `applies_to_service` INT UNSIGNED DEFAULT NULL,
-    `starts_at` DATETIME NOT NULL,
-    `expires_at` DATETIME NOT NULL,
+    `start_date` DATETIME NOT NULL,
+    `end_date` DATETIME NOT NULL,
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX `idx_active` (`is_active`),
-    INDEX `idx_dates` (`starts_at`, `expires_at`)
+    INDEX `idx_dates` (`start_date`, `end_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Coupons table
 CREATE TABLE `coupons` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `code` VARCHAR(50) NOT NULL UNIQUE,
-    `type` ENUM('percentage','fixed') NOT NULL DEFAULT 'percentage',
+    `discount_type` ENUM('percentage','fixed') NOT NULL DEFAULT 'percentage',
     `discount_value` DECIMAL(10,2) NOT NULL,
     `max_uses` INT DEFAULT NULL,
     `used_count` INT NOT NULL DEFAULT 0,
@@ -197,16 +198,15 @@ CREATE TABLE `settings` (
 -- Broadcasts table
 CREATE TABLE `broadcasts` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `admin_id` INT UNSIGNED DEFAULT NULL,
     `title` VARCHAR(255) NOT NULL,
     `message` TEXT NOT NULL,
-    `type` ENUM('announcement','popup','banner') NOT NULL DEFAULT 'announcement',
+    `type` ENUM('info','success','warning','promo') NOT NULL DEFAULT 'info',
+    `link` VARCHAR(500) DEFAULT NULL,
     `is_active` TINYINT(1) NOT NULL DEFAULT 1,
     `target` ENUM('all','active','new') NOT NULL DEFAULT 'all',
-    `created_by` INT UNSIGNED DEFAULT NULL,
-    `starts_at` DATETIME DEFAULT NULL,
-    `expires_at` DATETIME DEFAULT NULL,
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (`created_by`) REFERENCES `admin_users`(`id`) ON DELETE SET NULL
+    FOREIGN KEY (`admin_id`) REFERENCES `admin_users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Admin activity logs
