@@ -205,42 +205,42 @@ function initGSAPAnimations() {
 
     // Fade-in-up elements
     gsap.utils.toArray('.gsap-fade-up').forEach(el => {
-        gsap.from(el, {
-            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
-            y: 40, opacity: 0, duration: 0.8, ease: 'power3.out'
+        gsap.fromTo(el, { y: 40, opacity: 0 }, {
+            scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+            y: 0, opacity: 1, duration: 0.8, ease: 'power3.out'
         });
     });
 
     // Stagger children
     gsap.utils.toArray('.gsap-stagger').forEach(container => {
         const children = container.children;
-        gsap.from(children, {
-            scrollTrigger: { trigger: container, start: 'top 80%', toggleActions: 'play none none reverse' },
-            y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out'
+        gsap.fromTo(children, { y: 30, opacity: 0 }, {
+            scrollTrigger: { trigger: container, start: 'top 90%', toggleActions: 'play none none none' },
+            y: 0, opacity: 1, duration: 0.6, stagger: 0.15, ease: 'power3.out'
         });
     });
 
     // Scale in
     gsap.utils.toArray('.gsap-scale').forEach(el => {
-        gsap.from(el, {
-            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
-            scale: 0.8, opacity: 0, duration: 0.8, ease: 'back.out(1.7)'
+        gsap.fromTo(el, { scale: 0.8, opacity: 0 }, {
+            scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+            scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.7)'
         });
     });
 
     // Slide from left
     gsap.utils.toArray('.gsap-slide-left').forEach(el => {
-        gsap.from(el, {
-            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
-            x: -60, opacity: 0, duration: 0.8, ease: 'power3.out'
+        gsap.fromTo(el, { x: -60, opacity: 0 }, {
+            scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+            x: 0, opacity: 1, duration: 0.8, ease: 'power3.out'
         });
     });
 
     // Slide from right
     gsap.utils.toArray('.gsap-slide-right').forEach(el => {
-        gsap.from(el, {
-            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
-            x: 60, opacity: 0, duration: 0.8, ease: 'power3.out'
+        gsap.fromTo(el, { x: 60, opacity: 0 }, {
+            scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+            x: 0, opacity: 1, duration: 0.8, ease: 'power3.out'
         });
     });
 }
