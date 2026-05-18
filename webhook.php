@@ -14,14 +14,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Verify Paystack signature
 $input = file_get_contents('php://input');
 
-if (PAYSTACK_WEBHOOK_SECRET) {
-    $signature = $_SERVER['HTTP_X_PAYSTACK_SIGNATURE'] ?? '';
-    $computedSignature = hash_hmac('sha512', $input, PAYSTACK_WEBHOOK_SECRET);
-    if (!hash_equals($computedSignature, $signature)) {
-        error_log('Paystack webhook: Invalid signature');
-        http_response_code(401);
-        exit('Invalid signature');
-    }
+if (!PAYSTACK_WEBHOOK_SECRET) {
+    error_log('Paystack webhook: No webhook secret configured. Rejecting request.');
+    http_response_code(503);
+    exit('Webhook not configured');
+}
+
+$signature = $_SERVER['HTTP_X_PAYSTACK_SIGNATURE'] ?? '';
+$computedSignature = hash_hmac('sha512', $input, PAYSTACK_WEBHOOK_SECRET);
+if (!hash_equals($computedSignature, $signature)) {
+    error_log('Paystack webhook: Invalid signature');
+    http_response_code(401);
+    exit('Invalid signature');
 }
 
 $event = json_decode($input, true);
